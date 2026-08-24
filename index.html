@@ -8,18 +8,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<div class="topbar">
-  <div class="container topbar-inner">
-    <div class="topbar-item"><span aria-hidden="true">📍</span> Av. Corrientes 1234, CABA, Argentina</div>
-    <div class="topbar-item"><span aria-hidden="true">🕑</span> Lun a Vie 9:00 - 18:00</div>
-    <a class="topbar-item topbar-phone" href="tel:+541140001234"><span aria-hidden="true">📞</span> (011) 4000-1234</a>
-  </div>
-</div>
 
 <header class="header" id="header">
   <div class="container header-inner">
@@ -31,13 +23,16 @@
     <nav class="nav" id="nav">
       <a href="#inicio">Inicio</a>
       <a href="#nosotros">Nosotros</a>
+      <a href="#proceso">Proceso</a>
       <a href="#areas">Áreas de Práctica</a>
       <a href="#equipo">Equipo</a>
-      <a href="#testimonios">Testimonios</a>
       <a href="#contacto">Contacto</a>
     </nav>
 
-    <a href="#contacto" class="btn btn-primary nav-cta">Consulta Gratuita</a>
+    <a href="#contacto" class="btn btn-primary nav-cta">
+      <span class="btn-label"><span>Consulta Gratuita</span><span>Consulta Gratuita</span></span>
+      <span class="btn-arrow">↗</span>
+    </a>
 
     <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
@@ -50,90 +45,151 @@
   <section class="hero" id="inicio">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-inner">
-      <p class="eyebrow">Estudio Jurídico &mdash; Buenos Aires</p>
-      <h1>Defendemos tus derechos con experiencia y compromiso</h1>
-      <p class="hero-lead">Más de 20 años acompañando a personas y empresas en sus procesos legales, con un enfoque cercano, claro y orientado a resultados.</p>
-      <div class="hero-actions">
-        <a href="#contacto" class="btn btn-primary btn-lg">Solicitar Consulta</a>
-        <a href="tel:+541140001234" class="btn btn-outline btn-lg">📞 Llamar Ahora</a>
+      <div class="hero-top">
+        <h1 class="reveal">Redefiniendo la excelencia legal, a tu lado</h1>
+        <div>
+          <p class="hero-lead reveal">Más de 20 años acompañando a personas y empresas en sus procesos legales, con un enfoque cercano, claro y orientado a resultados.</p>
+          <div class="hero-actions reveal">
+            <a href="#contacto" class="btn btn-primary btn-lg">
+              <span class="btn-label"><span>Solicitar Consulta</span><span>Solicitar Consulta</span></span>
+              <span class="btn-arrow">↗</span>
+            </a>
+            <a href="tel:+541140001234" class="btn btn-outline btn-lg">
+              <span class="btn-label"><span>📞 Llamar Ahora</span><span>📞 Llamar Ahora</span></span>
+            </a>
+          </div>
+        </div>
       </div>
-      <ul class="hero-stats">
-        <li><strong>20+</strong><span>Años de trayectoria</span></li>
-        <li><strong>1500+</strong><span>Casos resueltos</span></li>
-        <li><strong>98%</strong><span>Clientes satisfechos</span></li>
-      </ul>
+      <div class="hero-bottom">
+        <ul class="hero-stats reveal">
+          <li><strong>20+</strong><span>Años de trayectoria</span></li>
+          <li><strong>1500+</strong><span>Casos resueltos</span></li>
+          <li><strong>98%</strong><span>Clientes satisfechos</span></li>
+        </ul>
+        <div class="hero-badge reveal" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><path id="badgePath" d="M 100,100 m -84,0 a 84,84 0 1,1 168,0 a 84,84 0 1,1 -168,0"></path></defs>
+            <text><textPath href="#badgePath" startOffset="0%">Consulta Gratuita • Asesoramiento Legal • </textPath></text>
+          </svg>
+          <span class="hero-badge-center">⚖</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section" id="nosotros">
     <div class="container about-grid">
-      <div class="about-media" aria-hidden="true">
-        <div class="about-card about-card-1">
-          <span class="about-card-num">20+</span>
-          <span class="about-card-label">Años de experiencia</span>
-        </div>
-        <div class="about-photo"></div>
-      </div>
-      <div class="about-content">
+      <div class="about-photo reveal" aria-hidden="true"></div>
+      <div class="about-content reveal">
         <p class="eyebrow">Sobre Nosotros</p>
         <h2>Un estudio jurídico pensado para acompañarte en cada paso</h2>
         <p>En Iuris Abogados combinamos experiencia, actualización constante y un trato cercano para brindar soluciones legales efectivas. Entendemos que detrás de cada caso hay una persona o una empresa que necesita respuestas claras y un equipo en quien confiar.</p>
+
+        <div class="counter-wrap">
+          <div class="counter-item"><strong>20+</strong><span>Años de experiencia</span></div>
+          <div class="counter-item"><strong>1500+</strong><span>Casos resueltos con éxito</span></div>
+          <div class="counter-item"><strong>12</strong><span>Abogados especialistas</span></div>
+        </div>
+
         <ul class="check-list">
           <li>Asesoramiento personalizado en cada etapa del proceso</li>
           <li>Equipo multidisciplinario con especialistas por área</li>
           <li>Comunicación transparente sobre honorarios y plazos</li>
-          <li>Seguimiento digital del estado de tu caso</li>
         </ul>
-        <a href="#contacto" class="btn btn-primary">Conocé cómo podemos ayudarte</a>
+        <a href="#contacto" class="btn btn-primary">
+          <span class="btn-label"><span>Conocé cómo ayudamos</span><span>Conocé cómo ayudamos</span></span>
+          <span class="btn-arrow">↗</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="areas">
+  <section class="section section-alt" id="proceso">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
+        <p class="eyebrow">Nuestro Proceso</p>
+        <h2>Cómo trabajamos tu caso, paso a paso</h2>
+        <p class="section-lead">Un método claro y ordenado para que sepas siempre en qué etapa está tu consulta.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-marker"><span class="step-num">01</span><span class="step-line"></span></div>
+          <div class="step-card">
+            <h3>Consulta Inicial</h3>
+            <p>Una primera conversación sin cargo para entender tu situación, tus objetivos y evaluar las opciones disponibles.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-marker"><span class="step-num">02</span><span class="step-line"></span></div>
+          <div class="step-card">
+            <h3>Análisis del Caso</h3>
+            <p>Estudiamos la documentación y los antecedentes en profundidad para definir la estrategia más adecuada.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-marker"><span class="step-num">03</span><span class="step-line"></span></div>
+          <div class="step-card">
+            <h3>Estrategia y Honorarios</h3>
+            <p>Te presentamos el plan de acción y los costos de forma transparente, sin sorpresas en el camino.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-marker"><span class="step-num">04</span><span class="step-line"></span></div>
+          <div class="step-card">
+            <h3>Ejecución y Seguimiento</h3>
+            <p>Llevamos adelante el proceso con actualizaciones periódicas hasta alcanzar la resolución de tu caso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="areas">
+    <div class="container">
+      <div class="section-head reveal">
         <p class="eyebrow">Áreas de Práctica</p>
         <h2>Asesoramiento legal integral</h2>
-        <p class="section-lead">Brindamos cobertura completa en las principales ramas del derecho, con abogados especializados en cada materia.</p>
+        <p class="section-lead">Cobertura completa en las principales ramas del derecho, con abogados especializados en cada materia.</p>
       </div>
 
       <div class="cards-grid">
-        <article class="area-card">
+        <article class="area-card reveal">
           <div class="area-icon">🏛️</div>
           <h3>Derecho Civil</h3>
           <p>Contratos, daños y perjuicios, derechos reales y obligaciones civiles.</p>
         </article>
-        <article class="area-card">
+        <article class="area-card reveal">
           <div class="area-icon">💼</div>
           <h3>Derecho Comercial</h3>
           <p>Constitución de sociedades, contratos comerciales y asesoramiento a empresas.</p>
         </article>
-        <article class="area-card">
+        <article class="area-card reveal">
           <div class="area-icon">🧑‍🤝‍🧑</div>
           <h3>Derecho Laboral</h3>
           <p>Despidos, indemnizaciones, accidentes de trabajo y negociación colectiva.</p>
         </article>
-        <article class="area-card">
+        <article class="area-card reveal">
           <div class="area-icon">👨‍👩‍👧</div>
           <h3>Derecho de Familia</h3>
           <p>Divorcios, alimentos, tenencia y régimen de visitas.</p>
         </article>
-        <article class="area-card">
+        <article class="area-card reveal">
           <div class="area-icon">📜</div>
           <h3>Sucesiones</h3>
           <p>Declaratorias de herederos, testamentos y partición de bienes.</p>
         </article>
-        <article class="area-card">
+        <article class="area-card reveal">
           <div class="area-icon">⚖️</div>
           <h3>Derecho Penal</h3>
           <p>Defensa penal, excarcelaciones y asesoramiento en causas judiciales.</p>
         </article>
-        <article class="area-card">
+        <article class="area-card reveal">
           <div class="area-icon">🏠</div>
           <h3>Derecho Inmobiliario</h3>
           <p>Compraventas, alquileres, boletos y escrituración de inmuebles.</p>
         </article>
-        <article class="area-card">
+        <article class="area-card reveal">
           <div class="area-icon">🚗</div>
           <h3>Accidentes de Tránsito</h3>
           <p>Reclamos por daños, lesiones y gestión ante aseguradoras.</p>
@@ -142,20 +198,22 @@
     </div>
   </section>
 
-  <section class="section" id="equipo">
+  <section class="section section-alt" id="equipo">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="eyebrow">Nuestro Equipo</p>
         <h2>Profesionales a tu disposición</h2>
-        <p class="section-lead">Un equipo de abogados especializados, comprometidos con brindarte la mejor estrategia legal para tu caso.</p>
+        <p class="section-lead">Un equipo de abogados especializados, comprometidos con brindarte la mejor estrategia legal.</p>
       </div>
+    </div>
 
-      <div class="team-grid">
+    <div class="container">
+      <div class="team-scroll reveal">
         <article class="team-card">
           <div class="team-avatar">MG</div>
           <h3>Dra. María González</h3>
-          <span class="team-role">Socia Fundadora &middot; Derecho Civil y Comercial</span>
-          <p>Más de 22 años de experiencia asesorando empresas y particulares.</p>
+          <span class="team-role">Socia Fundadora &middot; Civil y Comercial</span>
+          <p>Más de 22 años asesorando empresas y particulares.</p>
         </article>
         <article class="team-card">
           <div class="team-avatar">JR</div>
@@ -166,7 +224,7 @@
         <article class="team-card">
           <div class="team-avatar">LP</div>
           <h3>Dra. Laura Pérez</h3>
-          <span class="team-role">Derecho de Familia y Sucesiones</span>
+          <span class="team-role">Familia y Sucesiones</span>
           <p>Enfoque cercano en procesos de alta sensibilidad familiar.</p>
         </article>
         <article class="team-card">
@@ -175,37 +233,71 @@
           <span class="team-role">Derecho Penal</span>
           <p>Amplia trayectoria en defensa penal y procesos judiciales.</p>
         </article>
+        <article class="team-card">
+          <div class="team-avatar">AF</div>
+          <h3>Dra. Ana Fernández</h3>
+          <span class="team-role">Derecho Inmobiliario</span>
+          <p>Compraventas, alquileres y escrituración de inmuebles.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="testimonios">
+  <section class="section" id="testimonios">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head center reveal">
         <p class="eyebrow">Testimonios</p>
         <h2>Lo que dicen nuestros clientes</h2>
       </div>
 
       <div class="testimonials-grid">
-        <blockquote class="testimonial">
+        <blockquote class="testimonial reveal">
           <p>“Excelente atención desde el primer día. Me explicaron todo el proceso con claridad y logramos un resultado favorable.”</p>
-          <footer>— Andrea F., Derecho Laboral</footer>
+          <div class="testimonial-info">
+            <span class="testimonial-avatar">AF</span>
+            <div>
+              <div class="testimonial-name">Andrea F.</div>
+              <div class="testimonial-place">Derecho Laboral</div>
+            </div>
+          </div>
         </blockquote>
-        <blockquote class="testimonial">
+        <blockquote class="testimonial reveal">
           <p>“Profesionalismo y rapidez para resolver la sucesión de mi familia. Totalmente recomendables.”</p>
-          <footer>— Roberto M., Sucesiones</footer>
+          <div class="testimonial-info">
+            <span class="testimonial-avatar">RM</span>
+            <div>
+              <div class="testimonial-name">Roberto M.</div>
+              <div class="testimonial-place">Sucesiones</div>
+            </div>
+          </div>
         </blockquote>
-        <blockquote class="testimonial">
+        <blockquote class="testimonial reveal">
           <p>“Nos asesoraron en la constitución de la empresa y siguen acompañándonos en todos los contratos comerciales.”</p>
-          <footer>— Estudio Delta SRL</footer>
+          <div class="testimonial-info">
+            <span class="testimonial-avatar">ED</span>
+            <div>
+              <div class="testimonial-name">Estudio Delta SRL</div>
+              <div class="testimonial-place">Derecho Comercial</div>
+            </div>
+          </div>
         </blockquote>
       </div>
     </div>
   </section>
 
+  <section class="cta-area">
+    <div class="container reveal">
+      <h2>¿Necesitás ayuda legal? Empecemos ahora mismo</h2>
+      <a href="#contacto" class="btn btn-primary btn-lg">
+        <span class="btn-label"><span>Contactanos</span><span>Contactanos</span></span>
+        <span class="btn-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
   <section class="section" id="contacto">
     <div class="container contact-grid">
-      <div class="contact-info">
+      <div class="contact-info reveal">
         <p class="eyebrow">Contacto</p>
         <h2>Contanos tu caso, te asesoramos sin cargo</h2>
         <p class="section-lead">Completá el formulario y un abogado del estudio se comunicará con vos a la brevedad.</p>
@@ -249,7 +341,7 @@
         </div>
       </div>
 
-      <div class="contact-form-wrap">
+      <div class="contact-form-wrap reveal">
         <form class="contact-form" id="contactForm" action="gracias.html" novalidate>
           <div class="form-row">
             <div class="form-field">
@@ -298,7 +390,10 @@
             <span class="field-error" data-error-for="privacidad"></span>
           </label>
 
-          <button type="submit" class="btn btn-primary btn-lg btn-block">Enviar Consulta</button>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            <span class="btn-label"><span>Enviar Consulta</span><span>Enviar Consulta</span></span>
+            <span class="btn-arrow">↗</span>
+          </button>
           <p class="form-note">* Campos obligatorios. Tus datos están protegidos y no serán compartidos con terceros.</p>
         </form>
       </div>
@@ -327,8 +422,8 @@
       <h4>Navegación</h4>
       <a href="#inicio">Inicio</a>
       <a href="#nosotros">Nosotros</a>
+      <a href="#proceso">Proceso</a>
       <a href="#areas">Áreas de Práctica</a>
-      <a href="#equipo">Equipo</a>
       <a href="#contacto">Contacto</a>
     </div>
 
