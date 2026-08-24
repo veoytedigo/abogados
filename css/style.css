@@ -221,11 +221,12 @@ input, textarea, select { font: inherit; }
 }
 .hero-bg {
   position: absolute;
-  inset: 0;
+  inset: -10% -10% 0 -10%;
   background:
     radial-gradient(60% 50% at 82% 8%, rgba(218, 197, 166, 0.14), transparent 60%),
     radial-gradient(45% 40% at 10% 90%, rgba(218, 197, 166, 0.08), transparent 60%);
   pointer-events: none;
+  will-change: transform;
 }
 .hero-inner { position: relative; }
 .hero-top {
@@ -307,6 +308,27 @@ input, textarea, select { font: inherit; }
   justify-content: center;
   font-size: 4.5rem;
   color: var(--text-ghost);
+  z-index: 1;
+}
+.pulse-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  border: 1px solid var(--cream-500);
+  opacity: 0;
+  animation: pulse-ring 4.5s ease-out infinite;
+}
+.pulse-ring-b { animation-delay: 2.25s; }
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.55; }
+  70% { opacity: 0; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring { display: none; }
 }
 
 .check-list { margin: 24px 0 32px; display: grid; gap: 14px; }
@@ -394,11 +416,10 @@ input, textarea, select { font: inherit; }
 .area-card p { font-size: 0.9rem; margin: 0; }
 
 /* ==========================================================================
-   Team — horizontal scroll gallery
+   Team — pinned horizontal scroll (desktop) / snap gallery (mobile, fallback)
    ========================================================================== */
-.team-scroll {
-  display: flex;
-  gap: 20px;
+.team-pin { position: relative; }
+.team-pin-sticky {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-bottom: 12px;
@@ -408,13 +429,36 @@ input, textarea, select { font: inherit; }
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
 }
+.team-pin.is-pinned .team-pin-sticky {
+  position: sticky;
+  top: var(--header-h, 80px);
+  height: calc(100vh - var(--header-h, 80px));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+.team-track { display: flex; gap: 20px; will-change: transform; }
+.team-pin.is-pinned .team-track { padding: 0 24px; }
+.team-progress {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 28px;
+  height: 2px;
+  background: var(--line);
+  display: none;
+}
+.team-pin.is-pinned .team-progress { display: block; }
+.team-progress-fill { height: 100%; width: 0%; background: var(--cream-500); }
 .team-card {
   scroll-snap-align: start;
-  flex: 0 0 250px;
+  flex: 0 0 320px;
   background: var(--ink-900);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 28px 24px;
+  padding: 34px 30px;
   transition: border-color var(--transition);
 }
 .team-card:hover { border-color: var(--cream-500); }
@@ -437,23 +481,37 @@ input, textarea, select { font: inherit; }
 .team-card p { font-size: 0.88rem; margin: 0; }
 
 /* ==========================================================================
-   Testimonials
+   Testimonials — sliding carousel
    ========================================================================== */
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
+.testimonial-slider { overflow: hidden; max-width: 760px; margin: 0 auto; }
+.testimonial-track { display: flex; transition: transform 520ms var(--ease); }
 .testimonial {
+  flex: 0 0 100%;
   margin: 0;
   background: var(--ink-900);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 32px 28px;
-  transition: border-color var(--transition);
+  padding: 44px 40px;
 }
-.testimonial:hover { border-color: var(--line-strong); }
-.testimonial p { color: var(--text); font-size: 0.98rem; margin-bottom: 24px; }
+.testimonial p { color: var(--text); font-size: 1.15rem; margin-bottom: 28px; line-height: 1.55; }
+.slider-controls { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 36px; }
+.slider-arrow {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.slider-arrow:hover { background: var(--cream-500); color: var(--ink-950); border-color: var(--cream-500); }
+.slider-dots { display: flex; gap: 8px; }
+.slider-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); border: none; padding: 0; transition: background var(--transition), transform var(--transition); }
+.slider-dot.is-active { background: var(--cream-500); transform: scale(1.35); }
 .testimonial-info { display: flex; align-items: center; gap: 14px; }
 .testimonial-avatar {
   width: 42px;
@@ -670,7 +728,6 @@ input, textarea, select { font: inherit; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .about-photo { max-width: 380px; margin: 0 auto 40px; }
   .cards-grid { grid-template-columns: repeat(2, 1fr); }
-  .testimonials-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .hero-top { grid-template-columns: 1fr; gap: 32px; }
   .hero-badge { display: none; }
@@ -708,4 +765,6 @@ input, textarea, select { font: inherit; }
   .step { grid-template-columns: 60px 1fr; gap: 16px; }
   .step-num { font-size: 1.8rem; }
   .step-card { padding: 24px 22px; }
+  .testimonial { padding: 32px 24px; }
+  .testimonial p { font-size: 1.02rem; }
 }
